@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 
 import { BrandLogo } from "@/components/brand-logo";
+import { ThemeToggle } from "@/components/common/theme-toggle";
 import { navigation } from "@/lib/navigation";
 
 export function MobileHeader() {
@@ -18,7 +19,10 @@ export function MobileHeader() {
       <span className="min-w-0 truncate text-[15px] font-semibold text-brand-dark sm:text-base">
         {title}
       </span>
-      <BrandLogo priority className="h-8 w-auto shrink-0 sm:h-9" />
+      <div className="flex shrink-0 items-center gap-1">
+        <ThemeToggle className="size-8" />
+        <BrandLogo priority className="h-8 w-auto shrink-0 sm:h-9" />
+      </div>
     </header>
   );
 }

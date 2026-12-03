@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand-logo";
+import { ThemeToggle } from "@/components/common/theme-toggle";
 import { useAuth } from "@/lib/firebase/auth-provider";
 import { navigation } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
@@ -21,13 +22,16 @@ export function Sidebar() {
 
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-56 flex-col border-r bg-sidebar px-3.5 py-5 md:flex">
-      <Link
-        href="/"
-        className="mb-5 inline-flex px-1"
-        aria-label="Dilshan Oil Mill home"
-      >
-        <BrandLogo priority className="h-14 w-auto" />
-      </Link>
+      <div className="mb-5 flex items-center gap-2 px-1">
+        <Link
+          href="/"
+          className="min-w-0 flex-1"
+          aria-label="Dilshan Oil Mill home"
+        >
+          <BrandLogo priority className="h-14 w-auto" />
+        </Link>
+        <ThemeToggle />
+      </div>
 
       <nav className="flex-1 space-y-1">
         {navigation.map((item) => {
@@ -43,7 +47,7 @@ export function Sidebar() {
               className={cn(
                 "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
                 active
-                  ? "bg-brand text-white"
+                  ? "bg-brand text-primary-foreground"
                   : "text-muted-foreground hover:bg-brand-soft hover:text-brand-dark",
               )}
             >

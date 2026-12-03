@@ -128,7 +128,7 @@ export function SupplierAnalytics() {
             <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
               <div className="flex items-center gap-3">
                 <Avatar>
-                  <AvatarFallback className="bg-brand font-semibold text-white">
+                  <AvatarFallback className="bg-brand font-semibold text-primary-foreground">
                     {initials(best.supplier.name)}
                   </AvatarFallback>
                 </Avatar>

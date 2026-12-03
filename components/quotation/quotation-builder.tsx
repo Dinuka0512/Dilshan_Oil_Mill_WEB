@@ -463,7 +463,7 @@ export function QuotationBuilder() {
                     <Badge
                       variant="outline"
                       className={cn(
-                        "h-6 shrink-0 border-brand/20 bg-white/70 text-[11px] font-medium text-brand-dark",
+                        "h-6 shrink-0 border-brand/20 bg-background/70 text-[11px] font-medium text-brand-dark",
                         selectedProduct.stock <= 0 &&
                           "border-danger/20 bg-danger-soft text-danger",
                       )}
