@@ -18,7 +18,7 @@ export function MobileHeader() {
       <span className="min-w-0 truncate text-[15px] font-semibold text-brand-dark sm:text-base">
         {title}
       </span>
-      <BrandLogo priority className="h-8 w-auto shrink-0 sm:h-9" />
+      <BrandLogo priority className="h-12 w-auto shrink-0" />
     </header>
   );
 }
