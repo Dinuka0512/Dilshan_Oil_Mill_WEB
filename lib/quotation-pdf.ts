@@ -475,9 +475,7 @@ function buildQuotationHtml(params: {
                     <div class="card-eyebrow">Prepared for</div>
                     <div class="customer-name">${escapeHtml(params.customerName || "Customer")}</div>
                     <div class="customer-contact">${
-                      params.hasContact
-                        ? escapeHtml(params.customerContact)
-                        : "Contact not provided"
+                      escapeHtml(params.customerContact || "-")
                     }</div>
                 </div>
                 <div class="info-card details-card">

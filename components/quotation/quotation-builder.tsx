@@ -347,7 +347,7 @@ export function QuotationBuilder() {
                     <SelectContent>
                       {customers.map((item, index) => (
                         <SelectItem key={item.docId} value={String(index)}>
-                          {item.name} · {item.phone || "No contact"}
+                          {item.name} · {item.phone || "-"}
                         </SelectItem>
                       ))}
                     </SelectContent>
