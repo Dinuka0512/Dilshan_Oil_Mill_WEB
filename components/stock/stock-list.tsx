@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import {
   LOW_STOCK_THRESHOLD,
   formatCurrency,
+  formatQuantity,
   productStockValue,
   stockStatus,
   type StockStatus,
@@ -99,7 +100,9 @@ export function StockList() {
                   <div className="text-xs text-muted-foreground">Retail</div>
                 </div>
                 <div className="shrink-0 text-right">
-                  <div className="text-sm font-semibold">{product.stock}</div>
+                  <div className="text-sm font-semibold">
+                    {formatQuantity(product.stock)}
+                  </div>
                   <div className="text-xs text-muted-foreground">
                     {product.stock <= 0 ? "out of stock" : "in stock"}
                   </div>
@@ -123,7 +126,7 @@ export function StockList() {
                         rows={product.prices.map((price) => [
                           price.label,
                           formatCurrency(price.amount),
-                          price.qty,
+                          formatQuantity(price.qty),
                         ])}
                       />
                     </div>
@@ -132,7 +135,7 @@ export function StockList() {
                       <DetailRow label="Item code" value={product.sku} />
                       <DetailRow
                         label="On hand"
-                        value={`${product.stock} units`}
+                        value={`${formatQuantity(product.stock)} units`}
                       />
                       <DetailRow
                         label="Low stock at"
@@ -141,7 +144,7 @@ export function StockList() {
                       {product.reorderLevel > 0 ? (
                         <DetailRow
                           label="Reorder level"
-                          value={`${product.reorderLevel} units`}
+                          value={`${formatQuantity(product.reorderLevel)} units`}
                         />
                       ) : null}
                       <DetailRow

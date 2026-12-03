@@ -18,6 +18,7 @@ import { Progress } from "@/components/ui/progress";
 import {
   formatCurrency,
   formatDate,
+  formatQuantity,
   orderTotal,
   stockStatus,
   sum,
@@ -225,7 +226,7 @@ export default function DashboardPage() {
                         <StatusBadge tone={statusTone(status)}>
                           {product.stock <= 0
                             ? "Out of stock"
-                            : `${product.stock} left`}
+                            : `${formatQuantity(product.stock)} left`}
                         </StatusBadge>
                       }
                     />

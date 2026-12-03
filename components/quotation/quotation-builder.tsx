@@ -34,7 +34,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { formatCurrency } from "@/lib/data";
+import { formatCurrency, formatQuantity } from "@/lib/data";
 import { generateQuotationPdf } from "@/lib/quotation-pdf";
 import { useAppData } from "@/lib/firebase/data-provider";
 import { cn } from "@/lib/utils";
@@ -193,7 +193,7 @@ export function QuotationBuilder() {
 
     if (qty > product.stock) {
       showAlert(
-        `Quantity for ${product.name} cannot be more than the available stock (${product.stock}).`,
+        `Quantity for ${product.name} cannot be more than the available stock (${formatQuantity(product.stock)}).`,
       );
       return;
     }
@@ -494,7 +494,7 @@ export function QuotationBuilder() {
                   >
                     {selectedProduct.stock <= 0
                       ? "Out of stock"
-                      : `${selectedProduct.stock} in stock`}
+                      : `${formatQuantity(selectedProduct.stock)} in stock`}
                   </Badge>
                   <span className="text-brand-dark/70">
                     Retail {formatCurrency(selectedProduct.price)}

@@ -177,6 +177,16 @@ export function formatCurrency(value: number) {
   })}`;
 }
 
+/** Quantities keep at most two decimals, avoiding floating-point tails. */
+export function formatQuantity(value: number) {
+  const rounded = Math.round((value || 0) * 100) / 100;
+
+  return rounded.toLocaleString("en-LK", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+}
+
 export function sum<T>(
   items: T[] | null | undefined,
   pick: (item: T) => number,

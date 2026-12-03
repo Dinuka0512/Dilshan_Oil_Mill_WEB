@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   formatCurrency,
+  formatQuantity,
   productStockValue,
   stockStatus,
   sum,
@@ -369,7 +370,7 @@ export function SupplierList() {
                           return [
                             product.name,
                             product.sku,
-                            product.stock,
+                            formatQuantity(product.stock),
                             <StatusBadge
                               key={product.docId}
                               tone={statusTone(status)}
