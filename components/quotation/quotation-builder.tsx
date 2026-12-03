@@ -802,62 +802,62 @@ export function QuotationBuilder() {
                 </p>
               </div>
 
-              <Button
-                className="w-full gap-2 py-4 shadow-sm sm:py-5"
-                type="button"
-                onClick={generateQuotation}
-                disabled={rows.length === 0}
-              >
-                <FileText />
-                Generate quotation
-              </Button>
-              <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
-                Creates a PDF you can download or send on WhatsApp.
-              </p>
+              {generated ? (
+                <>
+                  <div className="flex items-start gap-3">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand text-primary-foreground">
+                      <CheckCircle2 className="size-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold tracking-[0.14em] text-brand/80 uppercase">
+                        Ready to share
+                      </p>
+                      <p className="truncate text-sm font-semibold">
+                        {generated.name}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        PDF · {(generated.size / 1024).toFixed(1)} KB
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-4 grid gap-2">
+                    <Button
+                      type="button"
+                      onClick={downloadQuotation}
+                      className="w-full"
+                    >
+                      <Download />
+                      Download PDF
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={sendOnWhatsApp}
+                      className="w-full border-whatsapp/30 bg-whatsapp/10 text-whatsapp-dark hover:bg-whatsapp/20"
+                    >
+                      <MessageCircle />
+                      Share on WhatsApp
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <Button
+                    className="w-full gap-2 py-4 shadow-sm sm:py-5"
+                    type="button"
+                    onClick={generateQuotation}
+                    disabled={rows.length === 0}
+                  >
+                    <FileText />
+                    Generate quotation
+                  </Button>
+                  <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
+                    Creates a PDF you can download or send on WhatsApp.
+                  </p>
+                </>
+              )}
             </div>
           </Card>
-
-          {generated ? (
-            <Card className="animate-in gap-0 border-brand/20 bg-brand-soft/30 shadow-sm fade-in-0 slide-in-from-bottom-2 duration-300 [--card-spacing:0rem]">
-              <div className="p-4 sm:p-5">
-                <div className="flex items-start gap-3">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand text-primary-foreground">
-                    <CheckCircle2 className="size-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-semibold tracking-[0.14em] text-brand/80 uppercase">
-                      Ready to share
-                    </p>
-                    <p className="truncate text-sm font-semibold">
-                      {generated.name}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      PDF · {(generated.size / 1024).toFixed(1)} KB
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-4 grid gap-2">
-                  <Button
-                    type="button"
-                    onClick={downloadQuotation}
-                    className="w-full"
-                  >
-                    <Download />
-                    Download PDF
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={sendOnWhatsApp}
-                    className="w-full border-whatsapp/30 bg-whatsapp/10 text-whatsapp-dark hover:bg-whatsapp/20"
-                  >
-                    <MessageCircle />
-                    Share on WhatsApp
-                  </Button>
-                </div>
-              </div>
-            </Card>
-          ) : null}
         </aside>
       </div>
 
