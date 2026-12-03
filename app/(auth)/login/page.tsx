@@ -13,7 +13,6 @@ import {
 
 import { BrandLogo } from "@/components/brand-logo";
 import { LoadingScreen } from "@/components/common/loading-screen";
-import { ThemeToggle } from "@/components/common/theme-toggle";
 import {
   Alert,
   AlertDescription,
@@ -105,10 +104,6 @@ export default function LoginPage() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,var(--brand-soft),transparent_60%)]"
       />
-
-      <div className="absolute top-3 right-3 z-10 sm:top-4 sm:right-4">
-        <ThemeToggle className="bg-background/70 backdrop-blur" />
-      </div>
 
       <div className="relative w-full max-w-[360px]">
         <Card className="gap-0 [--card-spacing:0rem]">

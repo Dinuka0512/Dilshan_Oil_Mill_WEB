@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, MoreHorizontal } from "lucide-react";
 
+import { ThemeToggle } from "@/components/common/theme-toggle";
 import {
   Sheet,
   SheetClose,
@@ -90,7 +91,8 @@ export function MobileNav() {
               </SheetClose>
             ))}
           </div>
-          <div className="px-4 pb-2">
+          <div className="space-y-1 border-t px-4 pt-2 pb-2">
+            <ThemeToggle />
             <SheetClose asChild>
               <button
                 type="button"

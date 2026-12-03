@@ -22,16 +22,13 @@ export function Sidebar() {
 
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-56 flex-col border-r bg-sidebar px-3.5 py-5 md:flex">
-      <div className="mb-5 flex items-center gap-2 px-1">
-        <Link
-          href="/"
-          className="min-w-0 flex-1"
-          aria-label="Dilshan Oil Mill home"
-        >
-          <BrandLogo priority className="h-14 w-auto" />
-        </Link>
-        <ThemeToggle />
-      </div>
+      <Link
+        href="/"
+        className="mb-5 inline-flex px-1"
+        aria-label="Dilshan Oil Mill home"
+      >
+        <BrandLogo priority className="h-14 w-auto" />
+      </Link>
 
       <nav className="flex-1 space-y-1">
         {navigation.map((item) => {
@@ -58,7 +55,8 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="mt-4 border-t pt-3">
+      <div className="mt-4 space-y-1 border-t pt-3">
+        <ThemeToggle />
         <button
           type="button"
           onClick={handleLogout}

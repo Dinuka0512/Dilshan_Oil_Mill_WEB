@@ -1,10 +1,10 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useId, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
-import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 
 const subscribe = () => () => {};
@@ -16,23 +16,33 @@ export function ThemeToggle({ className }: { className?: string }) {
     () => true,
     () => false,
   );
-
+  const switchId = useId();
   const isDark = mounted && resolvedTheme === "dark";
-  const label = isDark ? "Switch to light theme" : "Switch to dark theme";
 
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="icon"
-      aria-label={label}
-      aria-pressed={isDark}
-      title={label}
-      className={cn("shrink-0", className)}
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+    <div
+      className={cn(
+        "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-brand-soft hover:text-brand-dark",
+        className,
+      )}
     >
-      {isDark ? <Sun /> : <Moon />}
-      <span className="sr-only">{label}</span>
-    </Button>
+      {isDark ? (
+        <Sun className="size-[18px] shrink-0" />
+      ) : (
+        <Moon className="size-[18px] shrink-0" />
+      )}
+      <label
+        htmlFor={switchId}
+        className="flex flex-1 cursor-pointer items-center justify-between gap-3"
+      >
+        <span>Theme</span>
+        <Switch
+          id={switchId}
+          checked={isDark}
+          onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
+          aria-label="Dark mode"
+        />
+      </label>
+    </div>
   );
 }
