@@ -1,0 +1,21 @@
+import Image from "next/image";
+
+import { cn } from "@/lib/utils";
+
+type BrandLogoProps = {
+  className?: string;
+  priority?: boolean;
+};
+
+export function BrandLogo({ className, priority = false }: BrandLogoProps) {
+  return (
+    <Image
+      src="/logo.png"
+      alt="Dilshan Oil Mill"
+      width={400}
+      height={200}
+      priority={priority}
+      className={cn("h-auto w-full", className)}
+    />
+  );
+}
