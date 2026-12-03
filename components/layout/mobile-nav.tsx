@@ -31,7 +31,7 @@ export function MobileNav() {
   }
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t bg-card px-1 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom,0px))] md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-30 flex border-t bg-card/95 px-1 pt-1 pb-[calc(0.3rem+env(safe-area-inset-bottom,0px))] backdrop-blur md:hidden">
       {primaryNavigation.map((item) => {
         const active =
           item.href === "/"
@@ -43,7 +43,7 @@ export function MobileNav() {
             key={item.href}
             href={item.href}
             className={cn(
-              "flex flex-1 flex-col items-center gap-0.5 py-1.5 text-[11px] font-semibold",
+              "flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-semibold min-[380px]:text-[11px]",
               active ? "text-brand-dark" : "text-muted-foreground",
             )}
           >
@@ -61,7 +61,7 @@ export function MobileNav() {
           <button
             type="button"
             className={cn(
-              "flex flex-1 flex-col items-center gap-0.5 py-1.5 text-[11px] font-semibold",
+              "flex flex-1 flex-col items-center gap-0.5 py-1 text-[10px] font-semibold min-[380px]:text-[11px]",
               moreActive ? "text-brand-dark" : "text-muted-foreground",
             )}
           >

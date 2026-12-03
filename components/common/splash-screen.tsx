@@ -80,8 +80,8 @@ export function SplashScreen({
         aria-label="Loading Dilshan Oil Mill"
         role="status"
         className={cn(
-          "relative isolate flex min-h-[50vh] w-full flex-col items-center justify-center gap-7 overflow-hidden bg-background px-5",
-          fullScreen && "min-h-screen",
+          "relative isolate flex min-h-[45vh] w-full flex-col items-center justify-center gap-4 overflow-hidden bg-background px-4 py-10 sm:gap-5",
+          fullScreen && "min-h-dvh",
           className,
         )}
       >
@@ -90,28 +90,23 @@ export function SplashScreen({
           <Image
             src="/logo.png"
             alt="Dilshan Oil Mill"
-            width={600}
-            height={210}
+            width={705}
+            height={308}
             priority
             className={cn(
-              "splash-logo relative h-auto select-none object-contain",
-              "w-[240px]",
-              "sm:w-[220px]",
-              "lg:w-[200px]",
-              "xl:w-[180px]",
-              "2xl:w-[160px]",
+              "splash-logo relative h-auto w-[140px] select-none object-contain sm:w-[170px]",
             )}
             draggable={false}
           />
         </div>
 
         {/* Loading Text & Progress Animation */}
-        <div className="flex flex-col items-center gap-3">
-          <p className="splash-rise text-[11px] font-medium uppercase tracking-[0.32em] text-muted-foreground">
+        <div className="flex flex-col items-center gap-2.5">
+          <p className="splash-rise text-[10px] font-medium uppercase tracking-[0.24em] text-muted-foreground sm:text-[11px]">
             {label}
           </p>
 
-          <div className="h-1 w-24 overflow-hidden rounded-full bg-muted">
+          <div className="h-1 w-20 overflow-hidden rounded-full bg-muted sm:w-24">
             <div className="splash-loader-fill h-full w-1/2 rounded-full bg-primary" />
           </div>
         </div>

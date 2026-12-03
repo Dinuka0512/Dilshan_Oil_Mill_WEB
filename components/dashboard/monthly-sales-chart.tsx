@@ -17,7 +17,7 @@ export function MonthlySalesChart() {
 
   return (
     <Card className="gap-0">
-      <CardHeader className="px-5 pt-5 pb-2">
+      <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
         <CardTitle>
           Sales, last 6 months{" "}
           <span className="font-normal text-muted-foreground">
@@ -25,18 +25,18 @@ export function MonthlySalesChart() {
           </span>
         </CardTitle>
       </CardHeader>
-      <CardContent className="px-5 pb-5">
+      <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
         {months.length > 0 ? (
-          <div className="flex items-end gap-2">
+          <div className="flex items-end gap-1.5 sm:gap-2">
             {months.map((entry, index) => (
               <div
                 key={`${entry.month}-${index}`}
                 className="flex flex-1 flex-col items-center gap-1"
               >
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-[10px] text-muted-foreground sm:text-[11px]">
                   {Math.round(entry.value / 1000)}
                 </span>
-                <div className="flex h-24 w-full items-end">
+                <div className="flex h-20 w-full items-end sm:h-24">
                   <div
                     className={cn(
                       "w-full rounded-t-md bg-gold",
@@ -46,7 +46,7 @@ export function MonthlySalesChart() {
                     title={formatCurrency(entry.value)}
                   />
                 </div>
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-[10px] text-muted-foreground sm:text-[11px]">
                   {entry.month}
                 </span>
               </div>

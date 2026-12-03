@@ -78,8 +78,8 @@ function SectionHeader({
   description: string;
 }) {
   return (
-    <div className="flex items-start gap-3 border-b border-border/70 px-5 py-4">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-dark [&_svg]:size-4">
+    <div className="flex items-start gap-2.5 border-b border-border/70 px-4 py-3.5 sm:gap-3 sm:px-5 sm:py-4">
+      <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-dark sm:size-9 [&_svg]:size-4">
         {icon}
       </span>
       <div className="min-w-0">
@@ -275,19 +275,19 @@ export function QuotationBuilder() {
         title="Quotation"
         description="Build a polished quotation and share it with your customer in seconds."
         action={
-          <div className="flex items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-2 shadow-xs">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-brand-soft text-brand-dark">
+          <div className="flex w-full min-w-0 items-center gap-2.5 rounded-xl border border-border bg-card px-3 py-2 shadow-xs sm:w-auto">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-dark">
               <FileText className="size-4" />
             </span>
-            <div className="leading-tight">
+            <div className="min-w-0 leading-tight">
               <p className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                 Quotation
               </p>
-              <p className="text-sm font-semibold text-brand-dark">
+              <p className="truncate text-sm font-semibold text-brand-dark">
                 {quotationNumber}
               </p>
             </div>
-            <span className="mx-0.5 h-7 w-px bg-border" />
+            <span className="mx-0.5 hidden h-7 w-px bg-border sm:block" />
             <div className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:flex">
               <CalendarDays className="size-3.5" />
               {quotationDateTime}
@@ -296,8 +296,8 @@ export function QuotationBuilder() {
         }
       />
 
-      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-5">
+      <div className="grid items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="space-y-4 sm:space-y-5">
           <Card className="gap-0 border-border/80 shadow-sm [--card-spacing:0rem]">
             <SectionHeader
               icon={<UserRound />}
@@ -305,7 +305,7 @@ export function QuotationBuilder() {
               title="Customer details"
               description="Choose a saved customer or enter the details manually."
             />
-            <div className="space-y-4 p-5">
+            <div className="space-y-3.5 p-4 sm:space-y-4 sm:p-5">
               {customers.length ? (
                 <div className="space-y-1.5">
                   <Label
@@ -395,9 +395,9 @@ export function QuotationBuilder() {
               title="Add products"
               description="Pick a product, confirm the quantity and rate, then add it."
             />
-            <div className="p-5">
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_112px_136px_auto]">
-                <div className="space-y-1.5 sm:col-span-2 xl:col-span-1">
+            <div className="p-4 sm:p-5">
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-[minmax(0,1fr)_112px_136px_auto]">
+                <div className="col-span-2 space-y-1.5 xl:col-span-1">
                   <Label
                     htmlFor="quotation-product"
                     className="text-xs font-medium text-muted-foreground"
@@ -467,7 +467,7 @@ export function QuotationBuilder() {
                     onChange={(event) => setSelectedRate(event.target.value)}
                   />
                 </div>
-                <div className="flex items-end">
+                <div className="col-span-2 flex items-end xl:col-span-1">
                   <Button
                     type="button"
                     className="w-full shadow-sm"
@@ -509,9 +509,9 @@ export function QuotationBuilder() {
           </Card>
 
           <Card className="gap-0 border-border/80 shadow-sm [--card-spacing:0rem]">
-            <div className="flex items-start justify-between gap-3 border-b border-border/70 px-5 py-4">
-              <div className="flex items-start gap-3">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-dark [&_svg]:size-4">
+            <div className="flex items-start justify-between gap-2.5 border-b border-border/70 px-4 py-3.5 sm:gap-3 sm:px-5 sm:py-4">
+              <div className="flex min-w-0 items-start gap-2.5 sm:gap-3">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-dark sm:size-9 [&_svg]:size-4">
                   <ReceiptText />
                 </span>
                 <div>
@@ -535,62 +535,104 @@ export function QuotationBuilder() {
             </div>
 
             {rows.length ? (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[540px] border-collapse">
-                  <thead>
-                    <tr className="bg-muted/50 text-left text-[10px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-                      <th className="px-5 py-3 font-semibold">#</th>
-                      <th className="px-5 py-3 font-semibold">Description</th>
-                      <th className="px-5 py-3 text-right font-semibold">Qty</th>
-                      <th className="px-5 py-3 text-right font-semibold">Rate</th>
-                      <th className="px-5 py-3 text-right font-semibold">
-                        Amount
-                      </th>
-                      <th className="w-12 px-3 py-3">
-                        <span className="sr-only">Remove</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {rows.map((row, index) => (
-                      <tr
-                        key={`${row.lineIndex}-${index}`}
-                        className="group border-t border-border/60 transition-colors hover:bg-muted/30"
-                      >
-                        <td className="px-5 py-3.5 text-xs text-muted-foreground tabular-nums">
-                          {String(index + 1).padStart(2, "0")}
-                        </td>
-                        <td className="px-5 py-3.5">
-                          <span className="font-medium">{row.name}</span>
-                        </td>
-                        <td className="px-5 py-3.5 text-right tabular-nums">
-                          {row.qty}
-                        </td>
-                        <td className="px-5 py-3.5 text-right text-muted-foreground tabular-nums">
-                          {formatCurrency(row.price)}
-                        </td>
-                        <td className="px-5 py-3.5 text-right font-semibold tabular-nums">
+              <>
+                <div className="divide-y divide-border/60 sm:hidden">
+                  {rows.map((row, index) => (
+                    <div
+                      key={`${row.lineIndex}-${index}`}
+                      className="flex items-start gap-2.5 px-4 py-3"
+                    >
+                      <span className="mt-0.5 w-5 shrink-0 text-[11px] text-muted-foreground tabular-nums">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-medium">
+                          {row.name}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-muted-foreground tabular-nums">
+                          {row.qty} × {formatCurrency(row.price)}
+                        </p>
+                      </div>
+                      <div className="flex shrink-0 flex-col items-end gap-0.5">
+                        <span className="text-sm font-semibold tabular-nums">
                           {formatCurrency(row.amount)}
-                        </td>
-                        <td className="px-3 py-3.5 text-right">
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon-sm"
-                            className="text-muted-foreground opacity-70 hover:bg-danger-soft hover:text-danger group-hover:opacity-100"
-                            aria-label={`Remove ${row.name}`}
-                            onClick={() => removeLine(row.lineIndex)}
-                          >
-                            <Trash2 />
-                          </Button>
-                        </td>
+                        </span>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon-sm"
+                          className="-mr-1.5 h-7 text-muted-foreground hover:bg-danger-soft hover:text-danger"
+                          aria-label={`Remove ${row.name}`}
+                          onClick={() => removeLine(row.lineIndex)}
+                        >
+                          <Trash2 />
+                        </Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="hidden overflow-x-auto sm:block">
+                  <table className="w-full min-w-[540px] border-collapse">
+                    <thead>
+                      <tr className="bg-muted/50 text-left text-[10px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+                        <th className="px-5 py-3 font-semibold">#</th>
+                        <th className="px-5 py-3 font-semibold">Description</th>
+                        <th className="px-5 py-3 text-right font-semibold">
+                          Qty
+                        </th>
+                        <th className="px-5 py-3 text-right font-semibold">
+                          Rate
+                        </th>
+                        <th className="px-5 py-3 text-right font-semibold">
+                          Amount
+                        </th>
+                        <th className="w-12 px-3 py-3">
+                          <span className="sr-only">Remove</span>
+                        </th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody>
+                      {rows.map((row, index) => (
+                        <tr
+                          key={`${row.lineIndex}-${index}`}
+                          className="group border-t border-border/60 transition-colors hover:bg-muted/30"
+                        >
+                          <td className="px-5 py-3.5 text-xs text-muted-foreground tabular-nums">
+                            {String(index + 1).padStart(2, "0")}
+                          </td>
+                          <td className="px-5 py-3.5">
+                            <span className="font-medium">{row.name}</span>
+                          </td>
+                          <td className="px-5 py-3.5 text-right tabular-nums">
+                            {row.qty}
+                          </td>
+                          <td className="px-5 py-3.5 text-right text-muted-foreground tabular-nums">
+                            {formatCurrency(row.price)}
+                          </td>
+                          <td className="px-5 py-3.5 text-right font-semibold tabular-nums">
+                            {formatCurrency(row.amount)}
+                          </td>
+                          <td className="px-3 py-3.5 text-right">
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon-sm"
+                              className="text-muted-foreground opacity-70 hover:bg-danger-soft hover:text-danger group-hover:opacity-100"
+                              aria-label={`Remove ${row.name}`}
+                              onClick={() => removeLine(row.lineIndex)}
+                            >
+                              <Trash2 />
+                            </Button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             ) : (
-              <div className="flex flex-col items-center justify-center gap-2 px-5 py-12 text-center">
+              <div className="flex flex-col items-center justify-center gap-2 px-4 py-10 text-center sm:px-5 sm:py-12">
                 <span className="flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
                   <ShoppingBag className="size-5" />
                 </span>
@@ -602,7 +644,7 @@ export function QuotationBuilder() {
             )}
 
             {rows.length ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 bg-muted/20 px-5 py-3 text-xs text-muted-foreground">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 bg-muted/20 px-4 py-3 text-xs text-muted-foreground sm:px-5">
                 <span>
                   {itemLabel} · {unitLabel}
                 </span>
@@ -618,10 +660,10 @@ export function QuotationBuilder() {
           </Card>
         </div>
 
-        <aside className="space-y-5 xl:sticky xl:top-6">
+        <aside className="space-y-4 sm:space-y-5 xl:sticky xl:top-6">
           <Card className="gap-0 border-border/80 shadow-sm [--card-spacing:0rem]">
-            <div className="flex items-center gap-3 border-b border-border/70 px-5 py-4">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-brand-soft text-brand-dark [&_svg]:size-4">
+            <div className="flex items-center gap-2.5 border-b border-border/70 px-4 py-3.5 sm:gap-3 sm:px-5 sm:py-4">
+              <span className="flex size-8 items-center justify-center rounded-xl bg-brand-soft text-brand-dark sm:size-9 [&_svg]:size-4">
                 <ReceiptText />
               </span>
               <div>
@@ -634,7 +676,7 @@ export function QuotationBuilder() {
               </div>
             </div>
 
-            <div className="space-y-4 p-5">
+            <div className="space-y-3.5 p-4 sm:space-y-4 sm:p-5">
               <div className="flex items-center justify-between rounded-xl bg-muted/40 px-3 py-2.5 text-xs text-muted-foreground">
                 <span>{itemLabel}</span>
                 <span>{unitLabel}</span>
@@ -690,13 +732,13 @@ export function QuotationBuilder() {
                 <p className="text-[11px] font-semibold tracking-[0.14em] text-brand-dark/70 uppercase">
                   Quotation total
                 </p>
-                <p className="mt-1 text-2xl font-bold tracking-tight text-brand-dark tabular-nums">
+                <p className="mt-1 text-xl font-bold tracking-tight text-brand-dark tabular-nums sm:text-2xl">
                   {formatCurrency(total)}
                 </p>
               </div>
 
               <Button
-                className="w-full gap-2 py-5 shadow-sm"
+                className="w-full gap-2 py-4 shadow-sm sm:py-5"
                 type="button"
                 onClick={generateQuotation}
                 disabled={rows.length === 0}
@@ -712,7 +754,7 @@ export function QuotationBuilder() {
 
           {generated ? (
             <Card className="animate-in gap-0 border-brand/20 bg-brand-soft/30 shadow-sm fade-in-0 slide-in-from-bottom-2 duration-300 [--card-spacing:0rem]">
-              <div className="p-5">
+              <div className="p-4 sm:p-5">
                 <div className="flex items-start gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand text-primary-foreground">
                     <CheckCircle2 className="size-5" />

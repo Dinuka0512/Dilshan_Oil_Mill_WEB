@@ -45,10 +45,10 @@ export default function AccountsPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <Card className="gap-0">
-          <CardHeader className="px-5 pt-5 pb-2">
+          <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
             <CardTitle>Bank accounts</CardTitle>
           </CardHeader>
-          <CardContent className="px-5 pb-5">
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
             {data.bankAccounts.length > 0 ? (
               <DataTable
                 headers={["Bank", "Account number", "Holder", "Branch"]}
@@ -68,10 +68,10 @@ export default function AccountsPage() {
         </Card>
 
         <Card className="gap-0">
-          <CardHeader className="px-5 pt-5 pb-2">
+          <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
             <CardTitle>Tax settings</CardTitle>
           </CardHeader>
-          <CardContent className="px-5 pb-5">
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
             {data.taxRates.length > 0 ? (
               data.taxRates.map((rate) => (
                 <DetailRow
@@ -94,10 +94,10 @@ export default function AccountsPage() {
         </Card>
 
         <Card className="gap-0 lg:col-span-2">
-          <CardHeader className="px-5 pt-5 pb-2">
+          <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
             <CardTitle>Card and cheque receipts by bank</CardTitle>
           </CardHeader>
-          <CardContent className="px-5 pb-5">
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
             {byBank.size > 0 ? (
               [...byBank.entries()]
                 .sort((a, b) => b[1] - a[1])

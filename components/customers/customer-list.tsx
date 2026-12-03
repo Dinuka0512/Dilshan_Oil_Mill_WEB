@@ -74,7 +74,7 @@ export function CustomerList() {
     <>
       <SearchFilter onSearch={setQuery} placeholder="Search customers…" />
 
-      <div className="mb-4 flex flex-wrap gap-2">
+      <div className="mb-3 flex flex-wrap gap-1.5 sm:gap-2">
         {CUSTOMER_FILTERS.map((option) => {
           const active = filter === option;
 
@@ -112,7 +112,7 @@ export function CustomerList() {
                 type="button"
                 onClick={() => setOpenId(open ? null : customer.docId)}
                 className={cn(
-                  "flex w-full items-center gap-3 px-4 py-4 text-left",
+                  "flex w-full items-center gap-2 px-3 py-3 text-left sm:gap-3 sm:px-4 sm:py-4",
                   open && "bg-brand-soft",
                 )}
                 aria-expanded={open}
@@ -136,8 +136,20 @@ export function CustomerList() {
                     {customerOrderList.length} orders
                   </div>
                 </div>
-                <StatusBadge tone={due > 0 ? "danger" : "success"}>
-                  {due > 0 ? `${formatCurrency(due)} due` : "Paid"}
+                <StatusBadge
+                  tone={due > 0 ? "danger" : "success"}
+                  className="px-2 text-[11px] sm:px-2.5 sm:text-xs"
+                >
+                  {due > 0 ? (
+                    <>
+                      <span className="sm:hidden">Due</span>
+                      <span className="hidden sm:inline">
+                        {formatCurrency(due)} due
+                      </span>
+                    </>
+                  ) : (
+                    "Paid"
+                  )}
                 </StatusBadge>
                 <ChevronDown
                   className={cn(
@@ -148,8 +160,8 @@ export function CustomerList() {
               </button>
 
               {open ? (
-                <CardContent className="border-t px-4 py-4">
-                  <div className="mb-4 grid gap-x-6 sm:grid-cols-2">
+                <CardContent className="border-t px-3 py-3 sm:px-4 sm:py-4">
+                  <div className="mb-3 grid gap-x-6 gap-y-2 sm:mb-4 sm:grid-cols-2">
                     <div>
                       <div className="font-semibold">
                         {formatCurrency(sum(customerOrderList, orderTotal))}

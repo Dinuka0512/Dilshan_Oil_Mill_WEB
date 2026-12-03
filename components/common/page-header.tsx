@@ -10,14 +10,16 @@ export function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 className="m-0 text-2xl font-bold tracking-tight text-brand-dark">
+    <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+      <div className="min-w-0">
+        <h1 className="m-0 text-xl font-bold tracking-tight text-brand-dark sm:text-2xl">
           {title}
         </h1>
-        <p className="mt-1 text-muted-foreground">{description}</p>
+        <p className="mt-0.5 max-w-prose text-sm text-muted-foreground sm:mt-1">
+          {description}
+        </p>
       </div>
-      {action}
+      {action ? <div className="w-full sm:w-auto">{action}</div> : null}
     </div>
   );
 }

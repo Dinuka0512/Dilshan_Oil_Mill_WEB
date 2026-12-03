@@ -87,30 +87,30 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="relative grid min-h-screen place-items-center overflow-hidden bg-muted/40 p-5">
+    <div className="relative grid min-h-dvh place-items-center overflow-hidden bg-muted/40 p-4 sm:p-5">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,var(--brand-soft),transparent_60%)]"
       />
 
-      <div className="relative w-full max-w-[400px]">
+      <div className="relative w-full max-w-[360px]">
         <Card className="gap-0 [--card-spacing:0rem]">
-          <CardContent className="p-7 sm:p-8">
+          <CardContent className="p-4 min-[380px]:p-5 sm:p-7">
             <BrandLogo
               priority
-              className="mx-auto max-w-[220px]"
+              className="mx-auto max-w-[160px] sm:max-w-[180px]"
             />
 
-            <div className="mt-6">
-              <h1 className="text-[22px] font-bold tracking-tight">Sign in</h1>
-              <p className="mt-1 text-muted-foreground">
+            <div className="mt-4 sm:mt-5">
+              <h1 className="text-xl font-bold tracking-tight">Sign in</h1>
+              <p className="mt-0.5 text-sm text-muted-foreground">
                 Enter your email and password to access the dashboard.
               </p>
             </div>
 
             <form
               onSubmit={handleSubmit}
-              className="mt-6 space-y-4"
+              className="mt-4 space-y-3.5 sm:mt-5"
               aria-busy={submitting}
             >
               <div className="space-y-1.5">
@@ -192,7 +192,7 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            <p className="mt-5 border-t pt-5 text-center text-xs text-muted-foreground">
+            <p className="mt-4 border-t pt-4 text-center text-[11px] text-muted-foreground sm:text-xs">
               Accounts are managed by the mill administrator. Contact them if
               you need access.
             </p>

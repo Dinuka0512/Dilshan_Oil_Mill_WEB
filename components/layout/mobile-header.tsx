@@ -14,11 +14,11 @@ export function MobileHeader() {
     pathname === "/" ? "Today" : (activeItem?.label ?? "Dilshan Oil Mill");
 
   return (
-    <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between gap-4 border-b bg-background/95 px-4 py-2 backdrop-blur md:hidden">
-      <span className="truncate text-lg font-semibold text-brand-dark">
+    <header className="sticky top-0 z-20 flex min-h-12 items-center justify-between gap-3 border-b bg-background/95 px-3 py-1.5 backdrop-blur sm:min-h-14 sm:px-4 md:hidden">
+      <span className="min-w-0 truncate text-[15px] font-semibold text-brand-dark sm:text-base">
         {title}
       </span>
-      <BrandLogo priority className="h-14 w-auto shrink-0" />
+      <BrandLogo priority className="h-8 w-auto shrink-0 sm:h-9" />
     </header>
   );
 }

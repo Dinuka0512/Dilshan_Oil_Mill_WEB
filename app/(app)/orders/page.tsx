@@ -43,11 +43,11 @@ export default function OrdersPage() {
             : "Every POS invoice with its items, split payments and balance"
         }
         action={
-          <div className="flex items-center gap-2">
+          <div className="flex w-full items-center gap-2 sm:w-auto">
             <Input
               type="date"
               aria-label="Filter orders by date"
-              className="h-9 w-auto"
+              className="h-9 min-w-0 flex-1 sm:w-auto sm:flex-none"
               value={date}
               onChange={(event) => setDate(event.target.value)}
             />
@@ -103,14 +103,14 @@ export default function OrdersPage() {
       </StatGrid>
 
       <Card className="mb-5 gap-0">
-        <CardHeader className="px-5 pt-5 pb-2">
+        <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
           <CardTitle>
             {date
               ? `Payment summary · ${formatDate(date)}`
               : "Today's payment summary"}
           </CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-x-8 px-5 pb-5 md:grid-cols-2">
+        <CardContent className="grid gap-x-6 px-4 pb-4 sm:px-5 sm:pb-5 md:grid-cols-2 md:gap-x-8">
           <DetailRow label="Cash received" value={formatCurrency(totals.cash)} />
           <DetailRow label="Card received" value={formatCurrency(totals.card)} />
           <DetailRow label="Cheque received" value={formatCurrency(totals.cheque)} />

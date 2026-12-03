@@ -65,7 +65,7 @@ export function OrderList({ date }: { date: string }) {
         placeholder="Search invoices or customers…"
       />
 
-      <div className="mb-4 flex flex-wrap gap-2">
+      <div className="mb-3 flex flex-wrap gap-1.5 sm:gap-2">
         {ORDER_FILTERS.map((filter) => {
           const active = status === filter.value;
 
@@ -104,7 +104,7 @@ export function OrderList({ date }: { date: string }) {
                 type="button"
                 onClick={() => setOpenId(open ? null : order.docId)}
                 className={cn(
-                  "grid w-full grid-cols-[1fr_auto] items-center gap-2 px-4 py-4 text-left md:grid-cols-[1fr_1.3fr_1fr_auto]",
+                  "grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 py-3 text-left sm:px-4 sm:py-4 md:grid-cols-[1fr_1.3fr_1fr_auto]",
                   open && "bg-brand-soft",
                 )}
                 aria-expanded={open}
@@ -126,8 +126,8 @@ export function OrderList({ date }: { date: string }) {
                 <div className="hidden font-semibold md:block">
                   {formatCurrency(orderTotal(order))}
                 </div>
-                <div className="flex items-center justify-end gap-2">
-                  <span className="font-semibold md:hidden">
+                <div className="flex items-center justify-end gap-1.5 sm:gap-2">
+                  <span className="text-sm font-semibold md:hidden">
                     {formatCurrency(orderTotal(order))}
                   </span>
                   <StatusBadge tone={statusTone(status)}>{status}</StatusBadge>
@@ -141,7 +141,7 @@ export function OrderList({ date }: { date: string }) {
               </button>
 
               {open ? (
-                <CardContent className="border-t px-4 py-4">
+                <CardContent className="border-t px-3 py-3 sm:px-4 sm:py-4">
                   <p className="mb-3 text-sm text-muted-foreground">
                     {order.customer}
                     {order.contact ? ` · ${order.contact}` : ""}

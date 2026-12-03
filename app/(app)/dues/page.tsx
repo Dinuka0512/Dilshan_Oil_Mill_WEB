@@ -74,10 +74,10 @@ export default function DuesPage() {
       </StatGrid>
 
       <Card className="mb-5 gap-0">
-        <CardHeader className="px-5 pt-5 pb-2">
+        <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
           <CardTitle>How the POS tracks dues</CardTitle>
         </CardHeader>
-        <CardContent className="grid gap-x-8 px-5 pb-5 md:grid-cols-2">
+        <CardContent className="grid gap-x-6 px-4 pb-4 sm:px-5 sm:pb-5 md:grid-cols-2 md:gap-x-8">
           <DetailRow
             label="Customer due amount"
             value={formatCurrency(derived.outstandingTotal())}
@@ -137,12 +137,12 @@ export default function DuesPage() {
                   type="button"
                   onClick={() => setOpenId(open ? null : due.docId)}
                   className={cn(
-                    "flex w-full items-center gap-3 px-4 py-4 text-left",
+                    "flex w-full items-center gap-2 px-3 py-3 text-left sm:gap-3 sm:px-4 sm:py-4",
                     open && "bg-brand-soft",
                   )}
                   aria-expanded={open}
                 >
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand-dark">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand-dark sm:size-10 sm:text-sm">
                     {initials(due.customer)}
                   </div>
                   <div className="min-w-0 flex-1">
@@ -152,10 +152,10 @@ export default function DuesPage() {
                     </div>
                   </div>
                   <div className="shrink-0 text-right">
-                    <div className="font-semibold text-danger">
+                    <div className="text-sm font-semibold text-danger sm:text-base">
                       {formatCurrency(due.amount - due.paid)}
                     </div>
-                    <div className="text-xs text-muted-foreground">
+                    <div className="text-[11px] text-muted-foreground sm:text-xs">
                       {customerOrderList.length} invoices
                     </div>
                   </div>
@@ -168,8 +168,8 @@ export default function DuesPage() {
                 </button>
 
                 {open ? (
-                  <CardContent className="border-t px-4 py-4">
-                    <div className="grid gap-5 md:grid-cols-2">
+                  <CardContent className="border-t px-3 py-3 sm:px-4 sm:py-4">
+                    <div className="grid gap-4 md:grid-cols-2 md:gap-5">
                       <div>
                         <div className="mb-2 font-semibold">Invoices</div>
                         {customerOrderList.length ? (
@@ -246,10 +246,10 @@ export default function DuesPage() {
       </div>
 
       <Card className="mt-5 gap-0">
-        <CardHeader className="px-5 pt-5 pb-2">
+        <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
           <CardTitle>Due payments received</CardTitle>
         </CardHeader>
-        <CardContent className="px-5 pb-5">
+        <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
           {receivedPayments.length > 0 ? (
             receivedPayments.map((payment) => (
               <DetailRow

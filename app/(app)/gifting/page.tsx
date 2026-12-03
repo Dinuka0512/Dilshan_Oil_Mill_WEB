@@ -37,20 +37,20 @@ export default function GiftingPage() {
       <div className="space-y-3">
         {gifts.length > 0 ? gifts.map((gift) => (
           <Card key={gift.docId} className="gap-0 [--card-spacing:0rem]">
-            <CardContent className="px-5 py-4">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <div className="font-semibold">
+            <CardContent className="px-4 py-3.5 sm:px-5 sm:py-4">
+              <div className="flex items-start justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
+                  <div className="truncate font-semibold">
                     {gift.id}{" "}
                     <span className="font-normal text-muted-foreground">
                       · {gift.customer}
                     </span>
                   </div>
-                  <div className="text-xs text-muted-foreground">
+                  <div className="truncate text-xs text-muted-foreground">
                     {gift.reason} · {formatDate(gift.date)}
                   </div>
                 </div>
-                <div className="shrink-0 font-semibold">
+                <div className="shrink-0 text-sm font-semibold sm:text-base">
                   {formatCurrency(derived.giftValue(gift))}
                 </div>
               </div>

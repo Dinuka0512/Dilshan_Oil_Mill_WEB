@@ -12,8 +12,8 @@ export function BrandLogo({ className, priority = false }: BrandLogoProps) {
     <Image
       src="/logo.png"
       alt="Dilshan Oil Mill"
-      width={400}
-      height={200}
+      width={705}
+      height={308}
       priority={priority}
       className={cn("h-auto w-full", className)}
     />

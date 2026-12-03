@@ -16,10 +16,10 @@ export function TopProducts() {
 
   return (
     <Card className="gap-0">
-      <CardHeader className="px-5 pt-5 pb-2">
+      <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
         <CardTitle>Top selling products</CardTitle>
       </CardHeader>
-      <CardContent className="px-5 pb-5">
+      <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
         <div className="space-y-3">
           {items.length > 0 ? (
             items.map((item) => (

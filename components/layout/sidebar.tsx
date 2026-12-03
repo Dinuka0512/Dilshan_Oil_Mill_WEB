@@ -26,7 +26,7 @@ export function Sidebar() {
         className="mb-5 inline-flex px-1"
         aria-label="Dilshan Oil Mill home"
       >
-        <BrandLogo priority className="h-20 w-auto" />
+        <BrandLogo priority className="h-14 w-auto" />
       </Link>
 
       <nav className="flex-1 space-y-1">

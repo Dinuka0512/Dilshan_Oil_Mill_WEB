@@ -118,13 +118,13 @@ export function SupplierAnalytics() {
       {best ? (
         <div className="mb-5 grid gap-5 lg:grid-cols-2">
           <Card className="gap-0 border-brand/20 bg-brand-soft [--card-spacing:0rem]">
-            <CardHeader className="px-5 pt-5 pb-2">
+            <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
               <CardTitle className="flex items-center gap-2">
                 <Trophy className="size-4 text-gold" />
                 Best supplier
               </CardTitle>
             </CardHeader>
-            <CardContent className="px-5 pb-5">
+            <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
               <div className="flex items-center gap-3">
                 <Avatar>
                   <AvatarFallback className="bg-brand font-semibold text-white">
@@ -169,10 +169,10 @@ export function SupplierAnalytics() {
           </Card>
 
           <Card className="gap-0">
-            <CardHeader className="px-5 pt-5 pb-2">
+            <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
               <CardTitle>Supplier ranking</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3 px-5 pb-5">
+            <CardContent className="space-y-3 px-4 pb-4 sm:px-5 sm:pb-5">
               {ranked.slice(0, 5).map((row, index) => (
                 <div key={row.supplier.docId} className="space-y-1">
                   <div className="flex items-center justify-between gap-3 text-sm">
@@ -184,7 +184,7 @@ export function SupplierAnalytics() {
                         {row.supplier.name}
                       </span>
                     </span>
-                    <span className="shrink-0 text-xs text-muted-foreground">
+                    <span className="shrink-0 text-[11px] text-muted-foreground sm:text-xs">
                       {formatCurrency(row.stockValue)} · {row.supplied.length}{" "}
                       products
                     </span>
@@ -257,7 +257,7 @@ export function SupplierList() {
         placeholder="Search by supplier name or contact…"
       />
 
-      <div className="mb-4 flex flex-wrap gap-2">
+      <div className="mb-3 flex flex-wrap gap-1.5 sm:gap-2">
         {SUPPLIER_FILTERS.map((option) => {
           const active = filter === option;
 
@@ -294,7 +294,7 @@ export function SupplierList() {
                   type="button"
                   onClick={() => setOpenId(open ? null : supplier.docId)}
                   className={cn(
-                    "flex w-full items-center gap-3 px-4 py-4 text-left",
+                    "flex w-full items-center gap-2 px-3 py-3 text-left sm:gap-3 sm:px-4 sm:py-4",
                     open && "bg-brand-soft",
                   )}
                   aria-expanded={open}
@@ -330,7 +330,7 @@ export function SupplierList() {
                 </button>
 
                 {open ? (
-                  <CardContent className="border-t px-4 py-4">
+                  <CardContent className="border-t px-3 py-3 sm:px-4 sm:py-4">
                     <div className="mb-4">
                       <DetailRow
                         label="Contact"

@@ -70,10 +70,10 @@ export default function DashboardPage() {
 
       <div className="mb-5 grid gap-5 lg:grid-cols-2">
         <Card className="gap-0">
-          <CardHeader className="px-5 pt-5 pb-2">
+          <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
             <CardTitle>Received today by method</CardTitle>
           </CardHeader>
-          <CardContent className="px-5 pb-5">
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
             {(Object.keys(breakdown) as PaymentMethod[]).map((method) => (
               <div key={method} className="pt-1">
                 <DetailRow label={method} value={formatCurrency(breakdown[method])} />
@@ -106,10 +106,10 @@ export default function DashboardPage() {
         </Card>
 
         <Card className="gap-0">
-          <CardHeader className="px-5 pt-5 pb-2">
+          <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
             <CardTitle>Dues</CardTitle>
           </CardHeader>
-          <CardContent className="px-5 pb-5">
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
             <DetailRow label="Total outstanding" value={formatCurrency(outstanding)} />
             <DetailRow
               label="Customers owing"
@@ -150,10 +150,10 @@ export default function DashboardPage() {
 
       <div className="mb-5 grid gap-5 lg:grid-cols-2">
         <Card className="gap-0">
-          <CardHeader className="px-5 pt-5 pb-2">
+          <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
             <CardTitle>Recent sales</CardTitle>
           </CardHeader>
-          <CardContent className="px-5 pb-5">
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
             {recentSales.length > 0 ? (
               <DataTable
                 headers={["Invoice", "Date", "Customer", "Qty", "Total"]}
@@ -172,10 +172,10 @@ export default function DashboardPage() {
         </Card>
 
         <Card className="gap-0">
-          <CardHeader className="px-5 pt-5 pb-2">
+          <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
             <CardTitle>Today&apos;s product sales</CardTitle>
           </CardHeader>
-          <CardContent className="px-5 pb-5">
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
             {todaysProducts.length > 0 ? (
               <DataTable
                 headers={["Product", "Qty", "Amount"]}
@@ -195,10 +195,10 @@ export default function DashboardPage() {
       <div className="mb-5 grid gap-5 lg:grid-cols-2">
         <TopProducts />
         <Card className="gap-0">
-          <CardHeader className="px-5 pt-5 pb-2">
+          <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
             <CardTitle>Stock</CardTitle>
           </CardHeader>
-          <CardContent className="px-5 pb-5">
+          <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
             <DetailRow label="Products" value={data.products.length} />
             <DetailRow
               label="Low stock"
@@ -242,10 +242,10 @@ export default function DashboardPage() {
       </div>
 
       <Card className="gap-0">
-        <CardHeader className="px-5 pt-5 pb-2">
+        <CardHeader className="px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
           <CardTitle>Customers</CardTitle>
         </CardHeader>
-        <CardContent className="px-5 pb-5">
+        <CardContent className="px-4 pb-4 sm:px-5 sm:pb-5">
           <div className="space-y-1">
             {data.customers.slice(0, 6).length > 0 ? (
               data.customers.slice(0, 6).map((customer) => {

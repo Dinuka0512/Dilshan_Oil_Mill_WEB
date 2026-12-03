@@ -12,9 +12,11 @@ export function DetailRow({
   valueClassName?: string;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-b py-2.5 last:border-0">
-      <span className="text-muted-foreground">{label}</span>
-      <span className={cn("text-right font-semibold", valueClassName)}>
+    <div className="flex items-center justify-between gap-3 border-b py-2 last:border-0 sm:py-2.5">
+      <span className="min-w-0 text-muted-foreground">{label}</span>
+      <span
+        className={cn("shrink-0 text-right font-semibold", valueClassName)}
+      >
         {value}
       </span>
     </div>

@@ -17,11 +17,13 @@ export function DataTable({
   rows: ReactNode[][];
 }) {
   return (
-    <Table>
+    <Table className="min-w-[560px] sm:min-w-0">
       <TableHeader>
         <TableRow>
           {headers.map((header) => (
-            <TableHead key={header}>{header}</TableHead>
+            <TableHead key={header} className="px-2 text-xs sm:px-3 sm:text-sm">
+              {header}
+            </TableHead>
           ))}
         </TableRow>
       </TableHeader>
@@ -29,7 +31,9 @@ export function DataTable({
         {rows.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             {row.map((cell, cellIndex) => (
-              <TableCell key={cellIndex}>{cell}</TableCell>
+              <TableCell key={cellIndex} className="px-2 py-2 text-xs sm:px-3 sm:py-2.5 sm:text-sm">
+                {cell}
+              </TableCell>
             ))}
           </TableRow>
         ))}

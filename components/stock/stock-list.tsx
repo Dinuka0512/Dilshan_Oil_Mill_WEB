@@ -46,7 +46,7 @@ export function StockList() {
   return (
     <>
       <SearchFilter onSearch={setQuery} placeholder="Search products…" />
-      <div className="mb-4 flex flex-wrap gap-2">
+      <div className="mb-3 flex flex-wrap gap-1.5 sm:gap-2">
         {STOCK_FILTERS.map((filter) => {
           const active = statusFilter === filter.value;
 
@@ -81,7 +81,7 @@ export function StockList() {
                 type="button"
                 onClick={() => setOpenId(open ? null : product.docId)}
                 className={cn(
-                  "flex w-full items-center gap-3 px-4 py-4 text-left",
+                  "flex w-full items-center gap-2 px-3 py-3 text-left sm:gap-3 sm:px-4 sm:py-4",
                   open && "bg-brand-soft",
                 )}
                 aria-expanded={open}
@@ -114,7 +114,7 @@ export function StockList() {
               </button>
 
               {open ? (
-                <CardContent className="border-t px-4 py-4">
+                <CardContent className="border-t px-3 py-3 sm:px-4 sm:py-4">
                   <div className="grid gap-5 md:grid-cols-2">
                     <div>
                       <div className="mb-2 font-semibold">Prices</div>
