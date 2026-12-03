@@ -8,6 +8,7 @@ import {
   Download,
   FileText,
   MessageCircle,
+  Minus,
   PackagePlus,
   Plus,
   ReceiptText,
@@ -109,7 +110,7 @@ export function QuotationBuilder() {
   const [lines, setLines] = useState<QuotationLine[]>([]);
   const [selectedProductIndex, setSelectedProductIndex] = useState("");
   const [selectedQty, setSelectedQty] = useState("1");
-  const [selectedRate, setSelectedRate] = useState("1");
+  const [selectedRate, setSelectedRate] = useState("");
   const [quotationDateTime] = useState(
     () =>
       new Date().toLocaleString("en-GB", {
@@ -202,7 +203,18 @@ export function QuotationBuilder() {
       ...current,
       { productIndex: Number(selectedProductIndex), priceIndex: 0, qty, rate },
     ]);
+    setSelectedProductIndex("");
     setSelectedQty("1");
+    setSelectedRate("");
+  }
+
+  function stepQty(delta: number) {
+    const current = Number(selectedQty);
+    const base = Number.isFinite(current) ? current : 1;
+
+    setSelectedQty(
+      String(Math.max(1, Math.round((base + delta) * 100) / 100)),
+    );
   }
 
   function removeLine(lineIndex: number) {
@@ -393,117 +405,168 @@ export function QuotationBuilder() {
               icon={<PackagePlus />}
               step="Step 02"
               title="Add products"
-              description="Pick a product, confirm the quantity and rate, then add it."
+              description="Choose a product, set the quantity, then add it."
             />
-            <div className="p-4 sm:p-5">
-              <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-[minmax(0,1fr)_112px_136px_auto]">
-                <div className="col-span-2 space-y-1.5 xl:col-span-1">
-                  <Label
-                    htmlFor="quotation-product"
-                    className="text-xs font-medium text-muted-foreground"
-                  >
-                    Product
-                  </Label>
-                  <Select
-                    value={selectedProductIndex}
-                    onValueChange={(value) => {
-                      setSelectedProductIndex(value);
+            <div className="space-y-3 p-4 sm:p-5">
+              <div className="space-y-1.5">
+                <Label
+                  htmlFor="quotation-product"
+                  className="text-xs font-medium text-muted-foreground"
+                >
+                  Product
+                </Label>
+                <Select
+                  value={selectedProductIndex}
+                  disabled={products.length === 0}
+                  onValueChange={(value) => {
+                    setSelectedProductIndex(value);
 
-                      const product = products[Number(value)];
-                      setSelectedRate(
-                        String(
-                          product?.prices?.[0]?.amount ?? product?.price ?? "1",
-                        ),
-                      );
-                    }}
+                    const product = products[Number(value)];
+                    setSelectedQty("1");
+                    setSelectedRate(
+                      String(
+                        product?.prices?.[0]?.amount ?? product?.price ?? "",
+                      ),
+                    );
+                  }}
+                >
+                  <SelectTrigger
+                    id="quotation-product"
+                    className="h-11 w-full bg-muted/30"
                   >
-                    <SelectTrigger
-                      id="quotation-product"
-                      className="w-full bg-muted/30"
-                    >
-                      <SelectValue placeholder="Select a product" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {products.map((product, productIndex) => (
-                        <SelectItem
-                          key={product.docId}
-                          value={String(productIndex)}
-                        >
-                          {product.name} – {formatCurrency(product.price)}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="space-y-1.5">
-                  <Label
-                    htmlFor="quotation-qty"
-                    className="text-xs font-medium text-muted-foreground"
-                  >
-                    Quantity
-                  </Label>
-                  <Input
-                    id="quotation-qty"
-                    type="number"
-                    min={1}
-                    className="w-full bg-muted/30"
-                    value={selectedQty}
-                    onChange={(event) => setSelectedQty(event.target.value)}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label
-                    htmlFor="quotation-rate"
-                    className="text-xs font-medium text-muted-foreground"
-                  >
-                    Rate (Rs.)
-                  </Label>
-                  <Input
-                    id="quotation-rate"
-                    type="number"
-                    min={0}
-                    className="w-full bg-muted/30"
-                    value={selectedRate}
-                    onChange={(event) => setSelectedRate(event.target.value)}
-                  />
-                </div>
-                <div className="col-span-2 flex items-end xl:col-span-1">
-                  <Button
-                    type="button"
-                    className="w-full shadow-sm"
-                    disabled={products.length === 0}
-                    onClick={addItem}
-                  >
-                    <Plus />
-                    Add item
-                  </Button>
-                </div>
+                    <SelectValue placeholder="Select a product" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {products.map((product, productIndex) => (
+                      <SelectItem
+                        key={product.docId}
+                        value={String(productIndex)}
+                      >
+                        {product.name} – {formatCurrency(product.price)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               {selectedProduct ? (
-                <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-brand/15 bg-brand-soft/60 px-3 py-2 text-xs text-brand-dark">
-                  <span className="font-semibold">{selectedProduct.name}</span>
-                  <span className="text-brand-dark/40">·</span>
-                  <Badge
-                    variant="outline"
-                    className={cn(
-                      "h-5 border-brand/20 bg-white/60 text-[11px] font-medium text-brand-dark",
-                      selectedProduct.stock <= 0 &&
-                        "border-danger/20 text-danger",
-                    )}
+                <div className="space-y-3 rounded-xl border border-brand/15 bg-brand-soft/50 p-3 sm:p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-brand-dark">
+                        {selectedProduct.name}
+                      </p>
+                      <p className="text-xs text-brand-dark/70">
+                        Retail {formatCurrency(selectedProduct.price)}
+                      </p>
+                    </div>
+                    <Badge
+                      variant="outline"
+                      className={cn(
+                        "h-6 shrink-0 border-brand/20 bg-white/70 text-[11px] font-medium text-brand-dark",
+                        selectedProduct.stock <= 0 &&
+                          "border-danger/20 bg-danger-soft text-danger",
+                      )}
+                    >
+                      {selectedProduct.stock <= 0
+                        ? "Out of stock"
+                        : `${formatQuantity(selectedProduct.stock)} available`}
+                    </Badge>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-1.5">
+                      <Label
+                        htmlFor="quotation-qty"
+                        className="text-xs font-medium text-brand-dark/70"
+                      >
+                        Quantity
+                      </Label>
+                      <div className="flex items-stretch overflow-hidden rounded-md border border-input bg-background shadow-xs focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="size-9 shrink-0 rounded-none text-muted-foreground"
+                          aria-label="Decrease quantity"
+                          disabled={Number(selectedQty) <= 1}
+                          onClick={() => stepQty(-1)}
+                        >
+                          <Minus />
+                        </Button>
+                        <Input
+                          id="quotation-qty"
+                          type="number"
+                          inputMode="decimal"
+                          step="0.01"
+                          min={1}
+                          max={selectedProduct.stock}
+                          className="h-9 min-w-0 flex-1 rounded-none border-0 bg-transparent px-0 text-center shadow-none focus-visible:ring-0"
+                          value={selectedQty}
+                          onChange={(event) => setSelectedQty(event.target.value)}
+                        />
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="size-9 shrink-0 rounded-none text-muted-foreground"
+                          aria-label="Increase quantity"
+                          disabled={
+                            Number(selectedQty) >= selectedProduct.stock
+                          }
+                          onClick={() => stepQty(1)}
+                        >
+                          <Plus />
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label
+                        htmlFor="quotation-rate"
+                        className="text-xs font-medium text-brand-dark/70"
+                      >
+                        Unit price (Rs.)
+                      </Label>
+                      <Input
+                        id="quotation-rate"
+                        type="number"
+                        inputMode="decimal"
+                        min={0}
+                        className="h-9 bg-background"
+                        value={selectedRate}
+                        onChange={(event) => setSelectedRate(event.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  <p className="text-[11px] leading-relaxed text-brand-dark/70">
+                    Price is filled from the product. Change it if you need a
+                    custom rate.
+                  </p>
+
+                  <Button
+                    type="button"
+                    className="h-10 w-full shadow-sm"
+                    disabled={selectedProduct.stock <= 0}
+                    onClick={addItem}
                   >
-                    {selectedProduct.stock <= 0
-                      ? "Out of stock"
-                      : `${formatQuantity(selectedProduct.stock)} in stock`}
-                  </Badge>
-                  <span className="text-brand-dark/70">
-                    Retail {formatCurrency(selectedProduct.price)}
-                  </span>
+                    <Plus />
+                    Add to quotation
+                  </Button>
                 </div>
               ) : (
-                <p className="mt-3 text-xs text-muted-foreground">
-                  Stock limits are checked when you add an item.
-                </p>
+                <div className="rounded-xl border border-dashed bg-muted/20 px-4 py-5 text-center">
+                  <p className="text-sm font-medium">
+                    {products.length
+                      ? "Select a product to continue"
+                      : "No products available"}
+                  </p>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    {products.length
+                      ? "Quantity and price fields will appear here."
+                      : "Add products in the Stock page first."}
+                  </p>
+                </div>
               )}
             </div>
           </Card>
