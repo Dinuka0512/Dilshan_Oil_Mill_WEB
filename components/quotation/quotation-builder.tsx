@@ -20,7 +20,9 @@ import {
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogContent,
+  AlertDialogFooter,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/common/page-header";
@@ -866,6 +868,11 @@ export function QuotationBuilder() {
             <AlertTitle>Quotation</AlertTitle>
             <AlertDescription>{alertMessage}</AlertDescription>
           </Alert>
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={() => setAlertOpen(false)}>
+              OK
+            </AlertDialogAction>
+          </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </>
