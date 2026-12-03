@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 
+import { DatePicker } from "@/components/common/date-picker";
 import { Input } from "@/components/ui/input";
 
 export function SearchFilter({
@@ -36,12 +37,12 @@ export function SearchFilter({
         />
       </div>
       {showDate ? (
-        <Input
-          type="date"
-          aria-label="Filter by date"
-          className="h-9 w-full sm:w-auto"
+        <DatePicker
           value={date}
-          onChange={(event) => onDate?.(event.target.value)}
+          onChange={(value) => onDate?.(value)}
+          placeholder="Filter by date"
+          ariaLabel="Filter by date"
+          className="w-full sm:w-auto"
         />
       ) : null}
     </div>

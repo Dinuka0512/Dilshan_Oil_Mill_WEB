@@ -1,7 +1,13 @@
 "use client";
 
-import { RefreshCw } from "lucide-react";
+import { RefreshCw, TriangleAlert } from "lucide-react";
 
+import {
+  Alert,
+  AlertAction,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { useAppData } from "@/lib/firebase/data-provider";
 
@@ -21,16 +27,20 @@ export function DataStatus() {
 
   if (source !== "firestore" || error) {
     return (
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gold/30 bg-gold-soft px-4 py-2.5 text-sm text-foreground">
-        <span>
+      <Alert className="mb-5 border-gold/30 bg-gold-soft text-foreground">
+        <TriangleAlert className="text-gold" />
+        <AlertTitle>Firestore connection</AlertTitle>
+        <AlertDescription>
           {error ??
             "Firestore is not connected yet. No data is shown until it is available."}
-        </span>
-        <Button type="button" variant="outline" size="xs" onClick={refresh}>
-          <RefreshCw />
-          Retry
-        </Button>
-      </div>
+        </AlertDescription>
+        <AlertAction>
+          <Button type="button" variant="outline" size="xs" onClick={refresh}>
+            <RefreshCw />
+            Retry
+          </Button>
+        </AlertAction>
+      </Alert>
     );
   }
 

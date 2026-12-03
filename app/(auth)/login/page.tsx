@@ -2,10 +2,22 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, LoaderCircle, LockKeyhole, Mail } from "lucide-react";
+import {
+  AlertCircle,
+  Eye,
+  EyeOff,
+  LoaderCircle,
+  LockKeyhole,
+  Mail,
+} from "lucide-react";
 
 import { BrandLogo } from "@/components/brand-logo";
 import { LoadingScreen } from "@/components/common/loading-screen";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -168,12 +180,11 @@ export default function LoginPage() {
               </div>
 
               {error ? (
-                <p
-                  role="alert"
-                  className="rounded-lg border border-danger/25 bg-danger-soft px-3 py-2 text-sm text-danger"
-                >
-                  {error}
-                </p>
+                <Alert variant="destructive">
+                  <AlertCircle />
+                  <AlertTitle>Sign-in failed</AlertTitle>
+                  <AlertDescription>{error}</AlertDescription>
+                </Alert>
               ) : null}
 
               <Button

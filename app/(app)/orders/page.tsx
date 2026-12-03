@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 
+import { DatePicker } from "@/components/common/date-picker";
 import { DetailRow } from "@/components/common/detail-row";
 import { PageHeader } from "@/components/common/page-header";
 import { StatCard, StatGrid } from "@/components/common/stat-card";
 import { OrderList } from "@/components/orders/order-list";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   asDateKey,
   formatCurrency,
@@ -44,12 +44,12 @@ export default function OrdersPage() {
         }
         action={
           <div className="flex w-full items-center gap-2 sm:w-auto">
-            <Input
-              type="date"
-              aria-label="Filter orders by date"
-              className="h-9 min-w-0 flex-1 sm:w-auto sm:flex-none"
+            <DatePicker
               value={date}
-              onChange={(event) => setDate(event.target.value)}
+              onChange={setDate}
+              placeholder="Filter by date"
+              ariaLabel="Filter orders by date"
+              className="min-w-0 flex-1 sm:w-auto sm:flex-none"
             />
             {date ? (
               <Button
