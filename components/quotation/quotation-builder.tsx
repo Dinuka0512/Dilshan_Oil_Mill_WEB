@@ -3,6 +3,8 @@
 import { useState, type ReactNode } from "react";
 import {
   AlertCircle,
+  ArrowLeft,
+  ArrowRight,
   CalendarDays,
   CheckCircle2,
   Download,
@@ -11,8 +13,6 @@ import {
   Minus,
   PackagePlus,
   Plus,
-  ReceiptText,
-  ShoppingBag,
   Trash2,
   UserRound,
 } from "lucide-react";
@@ -21,8 +21,13 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   AlertDialog,
   AlertDialogAction,
+  AlertDialogCancel,
   AlertDialogContent,
+  AlertDialogDescription,
   AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/common/page-header";
@@ -50,6 +55,7 @@ type QuotationRow = {
   amount: number;
   lineIndex: number;
 };
+type QuotationStep = "customer" | "products";
 
 type GeneratedQuotation = { name: string; size: number; pdf: ArrayBuffer };
 
@@ -102,6 +108,7 @@ export function QuotationBuilder() {
   const customers = data.customers;
   const taxRates = data.taxRates;
 
+  const [step, setStep] = useState<QuotationStep>("customer");
   const [customer, setCustomer] = useState(customers[0]?.name ?? "");
   const [phone, setPhone] = useState(customers[0]?.phone ?? "");
   const [selectedCustomer, setSelectedCustomer] = useState(
@@ -124,6 +131,8 @@ export function QuotationBuilder() {
       }),
   );
   const [generated, setGenerated] = useState<GeneratedQuotation | null>(null);
+  const [generating, setGenerating] = useState(false);
+  const [successOpen, setSuccessOpen] = useState(false);
   const [alertOpen, setAlertOpen] = useState(false);
   const [alertMessage, setAlertMessage] = useState<string | null>(null);
 
@@ -165,6 +174,15 @@ export function QuotationBuilder() {
 
   const itemLabel = `${rows.length} item${rows.length === 1 ? "" : "s"}`;
   const unitLabel = `${totalUnits} unit${totalUnits === 1 ? "" : "s"}`;
+
+  function goToProducts() {
+    if (!customer.trim() || !phone.trim()) {
+      showAlert("Please select a customer or enter the customer name and contact number first.");
+      return;
+    }
+
+    setStep("products");
+  }
 
   function addItem() {
     if (selectedProductIndex === "") {
@@ -224,6 +242,10 @@ export function QuotationBuilder() {
   }
 
   async function generateQuotation() {
+    if (generating) return;
+
+    setGenerating(true);
+
     try {
       const doc = await generateQuotationPdf({
         quotationId: quotationNumber,
@@ -244,9 +266,13 @@ export function QuotationBuilder() {
       const pdf = doc.output("arraybuffer") as ArrayBuffer;
       const blob = new Blob([pdf], { type: "application/pdf" });
       setGenerated({ name: `Quotation ${quotationNumber}`, size: blob.size, pdf });
+      setSuccessOpen(true);
     } catch (error) {
       console.error("Quotation PDF generation failed:", error);
-      showAlert("Quotation PDF generation failed. Please try again.");
+      const details = error instanceof Error ? ` (${error.message})` : "";
+      showAlert(`Quotation PDF generation failed. Please try again.${details}`);
+    } finally {
+      setGenerating(false);
     }
   }
 
@@ -310,8 +336,8 @@ export function QuotationBuilder() {
         }
       />
 
-      <div className="grid items-start gap-4 sm:gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-4 sm:space-y-5">
+      <div className="mx-auto w-full max-w-3xl space-y-4 sm:space-y-5">
+        {step === "customer" ? (
           <Card className="gap-0 border-border/80 shadow-sm [--card-spacing:0rem]">
             <SectionHeader
               icon={<UserRound />}
@@ -400,225 +426,223 @@ export function QuotationBuilder() {
                 </div>
               </div>
             </div>
+            <div className="flex items-center justify-end border-t border-border/70 px-4 py-3.5 sm:px-5">
+              <Button type="button" onClick={goToProducts}>
+                Next
+                <ArrowRight />
+              </Button>
+            </div>
           </Card>
-
-          <Card className="gap-0 border-border/80 shadow-sm [--card-spacing:0rem]">
-            <SectionHeader
-              icon={<PackagePlus />}
-              step="Step 02"
-              title="Add products"
-              description="Choose a product, set the quantity, then add it."
-            />
-            <div className="space-y-3 p-4 sm:p-5">
-              <div className="space-y-1.5">
-                <Label
-                  htmlFor="quotation-product"
-                  className="text-xs font-medium text-muted-foreground"
-                >
-                  Product
-                </Label>
-                <Select
-                  value={selectedProductIndex}
-                  disabled={products.length === 0}
-                  onValueChange={(value) => {
-                    setSelectedProductIndex(value);
-
-                    const product = products[Number(value)];
-                    setSelectedQty("1");
-                    setSelectedRate(
-                      String(
-                        product?.prices?.[0]?.amount ?? product?.price ?? "",
-                      ),
-                    );
-                  }}
-                >
-                  <SelectTrigger
-                    id="quotation-product"
-                    className="h-11 w-full bg-muted/30"
-                  >
-                    <SelectValue placeholder="Select a product" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {products.map((product, productIndex) => (
-                      <SelectItem
-                        key={product.docId}
-                        value={String(productIndex)}
-                      >
-                        {product.name} – {formatCurrency(product.price)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+        ) : (
+          <>
+            <div className="flex items-center justify-between gap-3 rounded-2xl border border-border/80 bg-card px-4 py-3 shadow-sm sm:px-5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-dark">
+                  <UserRound className="size-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-medium">{customer}</p>
+                  <p className="truncate text-xs text-muted-foreground">{phone}</p>
+                </div>
               </div>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setStep("customer")}
+              >
+                <ArrowLeft />
+                Change
+              </Button>
+            </div>
 
-              {selectedProduct ? (
-                <div className="space-y-3 rounded-xl border border-brand/15 bg-brand-soft/50 p-3 sm:p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-brand-dark">
-                        {selectedProduct.name}
-                      </p>
-                      <p className="text-xs text-brand-dark/70">
-                        Retail {formatCurrency(selectedProduct.price)}
-                      </p>
-                    </div>
-                    <Badge
-                      variant="outline"
-                      className={cn(
-                        "h-6 shrink-0 border-brand/20 bg-background/70 text-[11px] font-medium text-brand-dark",
-                        selectedProduct.stock <= 0 &&
-                          "border-danger/20 bg-danger-soft text-danger",
-                      )}
+            <Card className="gap-0 border-border/80 shadow-sm [--card-spacing:0rem]">
+              <SectionHeader
+                icon={<PackagePlus />}
+                step="Step 02"
+                title="Add products"
+                description="Choose a product, set the quantity, then add it."
+              />
+              <div className="space-y-3 p-4 sm:p-5">
+                <div className="space-y-1.5">
+                  <Label
+                    htmlFor="quotation-product"
+                    className="text-xs font-medium text-muted-foreground"
+                  >
+                    Product
+                  </Label>
+                  <Select
+                    value={selectedProductIndex}
+                    disabled={products.length === 0}
+                    onValueChange={(value) => {
+                      setSelectedProductIndex(value);
+
+                      const product = products[Number(value)];
+                      setSelectedQty("1");
+                      setSelectedRate(
+                        String(
+                          product?.prices?.[0]?.amount ?? product?.price ?? "",
+                        ),
+                      );
+                    }}
+                  >
+                    <SelectTrigger
+                      id="quotation-product"
+                      className="h-11 w-full bg-muted/30"
                     >
-                      {selectedProduct.stock <= 0
-                        ? "Out of stock"
-                        : `${formatQuantity(selectedProduct.stock)} available`}
-                    </Badge>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="space-y-1.5">
-                      <Label
-                        htmlFor="quotation-qty"
-                        className="text-xs font-medium text-brand-dark/70"
-                      >
-                        Quantity
-                      </Label>
-                      <div className="flex items-stretch overflow-hidden rounded-md border border-input bg-background shadow-xs focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          className="size-9 shrink-0 rounded-none text-muted-foreground"
-                          aria-label="Decrease quantity"
-                          disabled={Number(selectedQty) <= 1}
-                          onClick={() => stepQty(-1)}
+                      <SelectValue placeholder="Select a product" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {products.map((product, productIndex) => (
+                        <SelectItem
+                          key={product.docId}
+                          value={String(productIndex)}
                         >
-                          <Minus />
-                        </Button>
+                          {product.name} – {formatCurrency(product.price)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {selectedProduct ? (
+                  <div className="space-y-3 rounded-xl border border-brand/15 bg-brand-soft/50 p-3 sm:p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-brand-dark">
+                          {selectedProduct.name}
+                        </p>
+                        <p className="text-xs text-brand-dark/70">
+                          Retail {formatCurrency(selectedProduct.price)}
+                        </p>
+                      </div>
+                      <Badge
+                        variant="outline"
+                        className={cn(
+                          "h-6 shrink-0 border-brand/20 bg-background/70 text-[11px] font-medium text-brand-dark",
+                          selectedProduct.stock <= 0 &&
+                            "border-danger/20 bg-danger-soft text-danger",
+                        )}
+                      >
+                        {selectedProduct.stock <= 0
+                          ? "Out of stock"
+                          : `${formatQuantity(selectedProduct.stock)} available`}
+                      </Badge>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="space-y-1.5">
+                        <Label
+                          htmlFor="quotation-qty"
+                          className="text-xs font-medium text-brand-dark/70"
+                        >
+                          Quantity
+                        </Label>
+                        <div className="flex items-stretch overflow-hidden rounded-md border border-input bg-background shadow-xs focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50">
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="size-9 shrink-0 rounded-none text-muted-foreground"
+                            aria-label="Decrease quantity"
+                            disabled={Number(selectedQty) <= 1}
+                            onClick={() => stepQty(-1)}
+                          >
+                            <Minus />
+                          </Button>
+                          <Input
+                            id="quotation-qty"
+                            type="number"
+                            inputMode="decimal"
+                            step="0.01"
+                            min={1}
+                            max={selectedProduct.stock}
+                            className="h-9 min-w-0 flex-1 rounded-none border-0 bg-transparent px-0 text-center shadow-none focus-visible:ring-0"
+                            value={selectedQty}
+                            onChange={(event) => setSelectedQty(event.target.value)}
+                          />
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="size-9 shrink-0 rounded-none text-muted-foreground"
+                            aria-label="Increase quantity"
+                            disabled={
+                              Number(selectedQty) >= selectedProduct.stock
+                            }
+                            onClick={() => stepQty(1)}
+                          >
+                            <Plus />
+                          </Button>
+                        </div>
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label
+                          htmlFor="quotation-rate"
+                          className="text-xs font-medium text-brand-dark/70"
+                        >
+                          Unit price (Rs.)
+                        </Label>
                         <Input
-                          id="quotation-qty"
+                          id="quotation-rate"
                           type="number"
                           inputMode="decimal"
-                          step="0.01"
-                          min={1}
-                          max={selectedProduct.stock}
-                          className="h-9 min-w-0 flex-1 rounded-none border-0 bg-transparent px-0 text-center shadow-none focus-visible:ring-0"
-                          value={selectedQty}
-                          onChange={(event) => setSelectedQty(event.target.value)}
+                          min={0}
+                          className="h-9 bg-background"
+                          value={selectedRate}
+                          onChange={(event) => setSelectedRate(event.target.value)}
                         />
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          className="size-9 shrink-0 rounded-none text-muted-foreground"
-                          aria-label="Increase quantity"
-                          disabled={
-                            Number(selectedQty) >= selectedProduct.stock
-                          }
-                          onClick={() => stepQty(1)}
-                        >
-                          <Plus />
-                        </Button>
                       </div>
                     </div>
-                    <div className="space-y-1.5">
-                      <Label
-                        htmlFor="quotation-rate"
-                        className="text-xs font-medium text-brand-dark/70"
-                      >
-                        Unit price (Rs.)
-                      </Label>
-                      <Input
-                        id="quotation-rate"
-                        type="number"
-                        inputMode="decimal"
-                        min={0}
-                        className="h-9 bg-background"
-                        value={selectedRate}
-                        onChange={(event) => setSelectedRate(event.target.value)}
-                      />
-                    </div>
+
+                    <p className="text-[11px] leading-relaxed text-brand-dark/70">
+                      Price is filled from the product. Change it if you need a
+                      custom rate.
+                    </p>
+
+                    <Button
+                      type="button"
+                      className="h-10 w-full shadow-sm"
+                      disabled={selectedProduct.stock <= 0}
+                      onClick={addItem}
+                    >
+                      <Plus />
+                      Add to quotation
+                    </Button>
                   </div>
-
-                  <p className="text-[11px] leading-relaxed text-brand-dark/70">
-                    Price is filled from the product. Change it if you need a
-                    custom rate.
-                  </p>
-
-                  <Button
-                    type="button"
-                    className="h-10 w-full shadow-sm"
-                    disabled={selectedProduct.stock <= 0}
-                    onClick={addItem}
-                  >
-                    <Plus />
-                    Add to quotation
-                  </Button>
-                </div>
-              ) : (
-                <div className="rounded-xl border border-dashed bg-muted/20 px-4 py-5 text-center">
-                  <p className="text-sm font-medium">
-                    {products.length
-                      ? "Select a product to continue"
-                      : "No products available"}
-                  </p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">
-                    {products.length
-                      ? "Quantity and price fields will appear here."
-                      : "Add products in the Stock page first."}
-                  </p>
-                </div>
-              )}
-            </div>
-          </Card>
-
-          <Card className="gap-0 border-border/80 shadow-sm [--card-spacing:0rem]">
-            <div className="flex items-start justify-between gap-2.5 border-b border-border/70 px-4 py-3.5 sm:gap-3 sm:px-5 sm:py-4">
-              <div className="flex min-w-0 items-start gap-2.5 sm:gap-3">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-dark sm:size-9 [&_svg]:size-4">
-                  <ReceiptText />
-                </span>
-                <div>
-                  <p className="text-[11px] font-semibold tracking-[0.14em] text-brand/80 uppercase">
-                    Step 03
-                  </p>
-                  <h2 className="text-sm font-semibold text-foreground">
-                    Review items
-                  </h2>
-                  <p className="text-xs text-muted-foreground">
-                    Check quantities and rates before generating the PDF.
-                  </p>
-                </div>
+                ) : (
+                  <div className="rounded-xl border border-dashed bg-muted/20 px-4 py-5 text-center">
+                    <p className="text-sm font-medium">
+                      {products.length
+                        ? "Select a product to continue"
+                        : "No products available"}
+                    </p>
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {products.length
+                        ? "Quantity and price fields will appear here."
+                        : "Add products in the Stock page first."}
+                    </p>
+                  </div>
+                )}
               </div>
-              <Badge
-                variant="secondary"
-                className="mt-0.5 h-6 shrink-0 bg-muted text-[11px] font-medium text-muted-foreground"
-              >
-                {itemLabel}
-              </Badge>
-            </div>
 
-            {rows.length ? (
-              <>
-                <div className="divide-y divide-border/60 sm:hidden">
+              {rows.length ? (
+                <div className="mx-4 mb-4 divide-y divide-border/60 overflow-hidden rounded-xl border border-border/70 sm:mx-5 sm:mb-5">
                   {rows.map((row, index) => (
                     <div
                       key={`${row.lineIndex}-${index}`}
-                      className="flex items-start gap-2.5 px-4 py-3"
+                      className="flex items-start gap-2.5 px-3 py-2.5"
                     >
                       <span className="mt-0.5 w-5 shrink-0 text-[11px] text-muted-foreground tabular-nums">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium">
-                          {row.name}
-                        </p>
+                        <p className="truncate text-sm font-medium">{row.name}</p>
                         <p className="mt-0.5 text-[11px] text-muted-foreground tabular-nums">
                           {row.qty} × {formatCurrency(row.price)}
                         </p>
                       </div>
-                      <div className="flex shrink-0 flex-col items-end gap-0.5">
+                      <div className="flex shrink-0 items-center gap-1">
                         <span className="text-sm font-semibold tabular-nums">
                           {formatCurrency(row.amount)}
                         </span>
@@ -626,7 +650,7 @@ export function QuotationBuilder() {
                           type="button"
                           variant="ghost"
                           size="icon-sm"
-                          className="-mr-1.5 h-7 text-muted-foreground hover:bg-danger-soft hover:text-danger"
+                          className="h-7 text-muted-foreground hover:bg-danger-soft hover:text-danger"
                           aria-label={`Remove ${row.name}`}
                           onClick={() => removeLine(row.lineIndex)}
                         >
@@ -635,231 +659,100 @@ export function QuotationBuilder() {
                       </div>
                     </div>
                   ))}
-                </div>
-
-                <div className="hidden overflow-x-auto sm:block">
-                  <table className="w-full min-w-[540px] border-collapse">
-                    <thead>
-                      <tr className="bg-muted/50 text-left text-[10px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-                        <th className="px-5 py-3 font-semibold">#</th>
-                        <th className="px-5 py-3 font-semibold">Description</th>
-                        <th className="px-5 py-3 text-right font-semibold">
-                          Qty
-                        </th>
-                        <th className="px-5 py-3 text-right font-semibold">
-                          Rate
-                        </th>
-                        <th className="px-5 py-3 text-right font-semibold">
-                          Amount
-                        </th>
-                        <th className="w-12 px-3 py-3">
-                          <span className="sr-only">Remove</span>
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {rows.map((row, index) => (
-                        <tr
-                          key={`${row.lineIndex}-${index}`}
-                          className="group border-t border-border/60 transition-colors hover:bg-muted/30"
-                        >
-                          <td className="px-5 py-3.5 text-xs text-muted-foreground tabular-nums">
-                            {String(index + 1).padStart(2, "0")}
-                          </td>
-                          <td className="px-5 py-3.5">
-                            <span className="font-medium">{row.name}</span>
-                          </td>
-                          <td className="px-5 py-3.5 text-right tabular-nums">
-                            {row.qty}
-                          </td>
-                          <td className="px-5 py-3.5 text-right text-muted-foreground tabular-nums">
-                            {formatCurrency(row.price)}
-                          </td>
-                          <td className="px-5 py-3.5 text-right font-semibold tabular-nums">
-                            {formatCurrency(row.amount)}
-                          </td>
-                          <td className="px-3 py-3.5 text-right">
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon-sm"
-                              className="text-muted-foreground opacity-70 hover:bg-danger-soft hover:text-danger group-hover:opacity-100"
-                              aria-label={`Remove ${row.name}`}
-                              onClick={() => removeLine(row.lineIndex)}
-                            >
-                              <Trash2 />
-                            </Button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </>
-            ) : (
-              <div className="flex flex-col items-center justify-center gap-2 px-4 py-10 text-center sm:px-5 sm:py-12">
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
-                  <ShoppingBag className="size-5" />
-                </span>
-                <p className="font-medium">No items added yet</p>
-                <p className="max-w-xs text-xs text-muted-foreground">
-                  Choose a product above to start building your quotation.
-                </p>
-              </div>
-            )}
-
-            {rows.length ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 bg-muted/20 px-4 py-3 text-xs text-muted-foreground sm:px-5">
-                <span>
-                  {itemLabel} · {unitLabel}
-                </span>
-                <button
-                  type="button"
-                  className="font-medium text-danger/80 transition-colors hover:text-danger"
-                  onClick={() => setLines([])}
-                >
-                  Clear all
-                </button>
-              </div>
-            ) : null}
-          </Card>
-        </div>
-
-        <aside className="space-y-4 sm:space-y-5 xl:sticky xl:top-6">
-          <Card className="gap-0 border-border/80 shadow-sm [--card-spacing:0rem]">
-            <div className="flex items-center gap-2.5 border-b border-border/70 px-4 py-3.5 sm:gap-3 sm:px-5 sm:py-4">
-              <span className="flex size-8 items-center justify-center rounded-xl bg-brand-soft text-brand-dark sm:size-9 [&_svg]:size-4">
-                <ReceiptText />
-              </span>
-              <div>
-                <p className="text-[11px] font-semibold tracking-[0.14em] text-brand/80 uppercase">
-                  Overview
-                </p>
-                <h2 className="text-sm font-semibold text-foreground">
-                  Quotation summary
-                </h2>
-              </div>
-            </div>
-
-            <div className="space-y-3.5 p-4 sm:space-y-4 sm:p-5">
-              <div className="flex items-center justify-between rounded-xl bg-muted/40 px-3 py-2.5 text-xs text-muted-foreground">
-                <span>{itemLabel}</span>
-                <span>{unitLabel}</span>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label
-                  htmlFor="quotation-discount"
-                  className="text-xs font-medium text-muted-foreground"
-                >
-                  Discount (Rs.)
-                </Label>
-                <Input
-                  id="quotation-discount"
-                  type="number"
-                  min={0}
-                  placeholder="0"
-                  className="bg-muted/30"
-                  value={discount}
-                  onChange={(event) => setDiscount(Number(event.target.value) || 0)}
-                />
-                {discountPercent > 0 ? (
-                  <p className="text-[11px] text-muted-foreground">
-                    {discountPercent.toFixed(1)}% off the subtotal
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="space-y-2.5 border-t border-dashed border-border pt-4 text-sm">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-muted-foreground">Subtotal</span>
-                  <span className="font-medium tabular-nums">
-                    {formatCurrency(subtotal)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-muted-foreground">Discount</span>
-                  <span className="font-medium text-danger tabular-nums">
-                    - {formatCurrency(discountAmount)}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-muted-foreground">
-                    Tax{taxRate > 0 ? ` (${taxRate}%)` : ""}
-                  </span>
-                  <span className="font-medium tabular-nums">
-                    {formatCurrency(tax)}
-                  </span>
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-brand/15 bg-brand-soft/70 p-4">
-                <p className="text-[11px] font-semibold tracking-[0.14em] text-brand-dark/70 uppercase">
-                  Quotation total
-                </p>
-                <p className="mt-1 text-xl font-bold tracking-tight text-brand-dark tabular-nums sm:text-2xl">
-                  {formatCurrency(total)}
-                </p>
-              </div>
-
-              {generated ? (
-                <>
-                  <div className="flex items-start gap-3">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand text-primary-foreground">
-                      <CheckCircle2 className="size-5" />
+                  <div className="flex items-center justify-between gap-2 bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
+                    <span>
+                      {itemLabel} · {unitLabel}
                     </span>
-                    <div className="min-w-0">
+                    <button
+                      type="button"
+                      className="font-medium text-danger/80 transition-colors hover:text-danger"
+                      onClick={() => setLines([])}
+                    >
+                      Clear all
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+
+              {rows.length ? (
+                <div className="space-y-3 border-t border-border/70 bg-muted/20 px-4 py-3.5 sm:px-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Label
+                      htmlFor="quotation-discount"
+                      className="text-xs font-medium text-muted-foreground"
+                    >
+                      Discount (Rs.)
+                    </Label>
+                    <Input
+                      id="quotation-discount"
+                      type="number"
+                      min={0}
+                      placeholder="0"
+                      className="h-8 w-28 bg-background"
+                      value={discount}
+                      onChange={(event) =>
+                        setDiscount(Number(event.target.value) || 0)
+                      }
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
                       <p className="text-[11px] font-semibold tracking-[0.14em] text-brand/80 uppercase">
-                        Ready to share
+                        Total
                       </p>
-                      <p className="truncate text-sm font-semibold">
-                        {generated.name}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        PDF · {(generated.size / 1024).toFixed(1)} KB
+                      <p className="text-xl font-bold tracking-tight text-brand-dark tabular-nums">
+                        {formatCurrency(total)}
                       </p>
                     </div>
-                  </div>
-                  <div className="mt-4 grid gap-2">
                     <Button
                       type="button"
-                      onClick={downloadQuotation}
-                      className="w-full"
+                      className="h-10 shadow-sm"
+                      disabled={generating}
+                      onClick={generateQuotation}
                     >
-                      <Download />
-                      Download PDF
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={sendOnWhatsApp}
-                      className="w-full border-whatsapp/30 bg-whatsapp/10 text-whatsapp-dark hover:bg-whatsapp/20"
-                    >
-                      <MessageCircle />
-                      Share on WhatsApp
+                      <FileText />
+                      {generating ? "Generating…" : "Generate PDF"}
                     </Button>
                   </div>
-                </>
+                </div>
               ) : (
-                <>
-                  <Button
-                    className="w-full gap-2 py-4 shadow-sm sm:py-5"
-                    type="button"
-                    onClick={generateQuotation}
-                    disabled={rows.length === 0}
-                  >
-                    <FileText />
-                    Generate quotation
-                  </Button>
-                  <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
-                    Creates a PDF you can download or send on WhatsApp.
-                  </p>
-                </>
+                <div className="border-t border-border/70 px-4 py-3.5 text-center text-xs text-muted-foreground sm:px-5">
+                  Add at least one product to generate the quotation.
+                </div>
               )}
-            </div>
-          </Card>
-        </aside>
+            </Card>
+          </>
+        )}
       </div>
+
+      <AlertDialog open={successOpen} onOpenChange={setSuccessOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogMedia className="bg-brand-soft text-brand-dark">
+              <CheckCircle2 />
+            </AlertDialogMedia>
+            <AlertDialogTitle>Quotation generated</AlertDialogTitle>
+            <AlertDialogDescription>
+              Quotation {quotationNumber} is ready. Download the PDF or send
+              the details on WhatsApp as a text message.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Close</AlertDialogCancel>
+            <AlertDialogAction
+              variant="outline"
+              onClick={downloadQuotation}
+            >
+              <Download />
+              Download PDF
+            </AlertDialogAction>
+            <AlertDialogAction onClick={sendOnWhatsApp}>
+              <MessageCircle />
+              Send on WhatsApp
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog open={alertOpen} onOpenChange={setAlertOpen}>
         <AlertDialogContent>
